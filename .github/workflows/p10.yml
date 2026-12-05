@@ -66,3 +66,26 @@ jobs:
       - name: Si el Sistema Operativo es Windows
         if: runner.os == 'Windows'
         run: echo "El sistema operativo es Windows"
+
+  r3_diagnostico:
+    name: R3 - Diagnóstico seguro
+    runs-on: ubuntu-latest
+    steps:
+      - name: Diagnóstico con campos no sensibles
+        run: |
+          echo "Evento: ${{ github.event_name }}"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Rama: ${{ github.ref_name }}"
+          echo "Ejecución: ${{ github.run_number }}"
+          echo "Runner: ${{ runner.os }} ${{ runner.arch }}"
+          echo "Práctica: ${{ vars.PRACTICA }}"
+
+      - name: Comprobar el secret sin mostrarlo
+        env:
+          P10_TOKEN: ${{ secrets.P10_TOKEN }}
+        run: |
+          if [ -n "$P10_TOKEN" ]; then
+            echo "P10_TOKEN está configurado (el valor no se muestra)"
+          else
+            echo "P10_TOKEN no está configurado"
+          fi
